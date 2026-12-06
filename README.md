@@ -397,7 +397,6 @@ Keep the SEKE clone and its dedicated Conda environment separate from the main n
 - SEKE requires a separate upstream checkout and environment.
 - Word2Vec-based experiments require the corresponding model resource.
 - The reported results are specific to the included dataset snapshots, preprocessing, candidate-generation settings, and evaluation procedure.
-- A method's performance can vary across datasets; the benchmark results should be interpreted separately rather than treated as a universal ranking.
 
 ## References
 
