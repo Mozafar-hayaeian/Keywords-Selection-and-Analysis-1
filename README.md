@@ -92,21 +92,21 @@ The figures below are the experiment plots generated for this project.
 
 | Experiment | Precision–recall curve |
 |---|---|
-| Task 3 — baseline extractors | ![Task 3 precision–recall curves](docs/images/pr_curves_task3.png) |
-| Task 4 — fuzzy title filter | ![Task 4 precision–recall curves](docs/images/pr_curves_task4.png) |
-| Task 5 — WordNet title filter | ![Task 5 precision–recall curves](docs/images/pr_curves_task5.png) |
-| Task 6 — Word2Vec title filter | ![Task 6 precision–recall curves](docs/images/pr_curves_task6.png) |
-| Task 7 — supervised models | ![Task 7 precision–recall curves](docs/images/pr_curves_task7.png) |
-| Task 8 — SEKE comparison | ![Task 8 precision–recall curves](docs/images/pr_curves_task8.png) |
-| Task 9 — embeddings and diversity | ![Task 9 precision–recall curves](docs/images/pr_curves_task9.png) |
+| Task 3 — baseline extractors | ![Task 3 precision–recall curves](docs/images/pr-curves-task-3.png) |
+| Task 4 — fuzzy title filter | ![Task 4 precision–recall curves](docs/images/pr-curves-task-4.png) |
+| Task 5 — WordNet title filter | ![Task 5 precision–recall curves](docs/images/pr-curves-task-5.png) |
+| Task 6 — Word2Vec title filter | ![Task 6 precision–recall curves](docs/images/pr-curves-task-6.png) |
+| Task 7 — supervised models | ![Task 7 precision–recall curves](docs/images/pr-curves-task-7.png) |
+| Task 8 — SEKE comparison | ![Task 8 precision–recall curves](docs/images/pr-curves-task-8.png) |
+| Task 9 — embeddings and diversity | ![Task 9 precision–recall curves](docs/images/pr-curves-task-9.png) |
 
 #### External benchmark experiments
 
 | Dataset | Precision–recall curve |
 |---|---|
-| Inspec | ![Inspec precision–recall curves](docs/images/pr_curves_task10_Inspec.png) |
-| KDD | ![KDD precision–recall curves](docs/images/pr_curves_task10_kdd.png) |
-| SemEval2017 | ![SemEval2017 precision–recall curves](docs/images/pr_curves_task10_SemEval2017.png) |
+| Inspec | ![Inspec precision–recall curves](docs/images/pr-curves-task-10-inspec.png) |
+| KDD | ![KDD precision–recall curves](docs/images/pr-curves-task-10-kdd.png) |
+| SemEval2017 | ![SemEval2017 precision–recall curves](docs/images/pr-curves-task-10-semeval2017.png) |
 
 ## Repository structure
 
@@ -125,16 +125,16 @@ The figures below are the experiment plots generated for this project.
     ├── SEKE_TRAINING.md
     ├── run_seke_task10.bat
     └── images/
-        ├── pr_curves_task3.png
-        ├── pr_curves_task4.png
-        ├── pr_curves_task5.png
-        ├── pr_curves_task6.png
-        ├── pr_curves_task7.png
-        ├── pr_curves_task8.png
-        ├── pr_curves_task9.png
-        ├── pr_curves_task10_Inspec.png
-        ├── pr_curves_task10_kdd.png
-        └── pr_curves_task10_SemEval2017.png
+        ├── pr-curves-task-3.png
+        ├── pr-curves-task-4.png
+        ├── pr-curves-task-5.png
+        ├── pr-curves-task-6.png
+        ├── pr-curves-task-7.png
+        ├── pr-curves-task-8.png
+        ├── pr-curves-task-9.png
+        ├── pr-curves-task-10-inspec.png
+        ├── pr-curves-task-10-kdd.png
+        └── pr-curves-task-10-semeval2017.png
 ```
 
 The benchmark archive and results filenames are intentionally summarized here; see the corresponding directories for the exact files.
