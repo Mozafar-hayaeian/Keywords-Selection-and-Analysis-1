@@ -56,6 +56,17 @@ The notebook is organized as a sequence of experiments. Later stages reuse funct
 | Gradient Boosting | Ensemble of decision trees | Supervised learning |
 | SEKE | DeBERTa-based keyword extraction with mixture-of-experts routing | Neural extraction comparison |
 
+
+### Deep Learning: SEKE
+
+Trained and evaluated SEKE, a DeBERTa-based keyword extraction model with a Mixture-of-Experts architecture, using PyTorch and CUDA on an NVIDIA GeForce RTX 4060.
+
+**Example PubMed evaluation:** F1@10 = 0.3553 across 153 evaluated documents.
+
+![SEKE PubMed training and evaluation output](docs/images/seke/seke-pubmed-training.png)
+
+See [SEKE training instructions](docs/SEKE_TRAINING.md) for the experimental workflow.
+
 ## Experimental results
 
 The following values are transcribed from the precision–recall plots included with this project. They are the AUC values reported in the experiment legends; they are not recomputed in this README.
@@ -125,6 +136,8 @@ The figures below are the experiment plots generated for this project.
     ├── SEKE_TRAINING.md
     ├── run_seke_task10.bat
     └── images/
+        ├── seke/
+        │   └── seke-pubmed-training.png
         ├── pr-curves-task-3.png
         ├── pr-curves-task-4.png
         ├── pr-curves-task-5.png
