@@ -131,25 +131,25 @@ Task 8 uses the same PubMed 80/20 split and test documents as Task 7. The baseli
 
 | Method | P@10 | R@10 | F1@10 | R-precision | PR-AUC | Keywords / doc |
 |---|---:|---:|---:|---:|---:|---:|
-| TF-IDF | 0.1090 | 0.2177 | 0.1429 | 0.1445 | 0.0363 | 10.0 |
-| RAKE | 0.0312 | 0.0627 | 0.0409 | 0.0331 | 0.0020 | 10.0 |
-| YAKE | 0.0870 | 0.1746 | 0.1142 | 0.1071 | 0.0202 | 10.0 |
-| TextRank | 0.0844 | 0.1696 | 0.1107 | 0.0968 | 0.0175 | 10.0 |
-| YAKE + title Word2Vec | 0.1240 | 0.2491 | 0.1628 | 0.1916 | 0.0741 | 10.0 |
-| Logistic Regression | 0.1615 | 0.3304 | 0.2140 | 0.2272 | 0.0890 | 10.0 |
-| Gradient Boosting | 0.1805 | 0.3658 | 0.2383 | 0.2570 | 0.1251 | 10.0 |
+| TF-IDF | 0.1090 | 0.2177 | 0.1429 | 0.1445 | 0.0363 | 10.00 |
+| RAKE | 0.0312 | 0.0627 | 0.0409 | 0.0331 | 0.0020 | 10.00 |
+| YAKE | 0.0870 | 0.1746 | 0.1142 | 0.1071 | 0.0202 | 10.00 |
+| TextRank | 0.0844 | 0.1696 | 0.1107 | 0.0968 | 0.0175 | 10.00 |
+| YAKE + title Word2Vec | 0.1240 | 0.2491 | 0.1628 | 0.1916 | 0.0741 | 10.00 |
+| Logistic Regression | 0.1615 | 0.3304 | 0.2140 | 0.2272 | 0.0890 | 10.00 |
+| Gradient Boosting | 0.1805 | 0.3658 | 0.2383 | 0.2570 | 0.1251 | 10.00 |
 | SEKE (default config) | 0.2976 | 0.2716 | 0.2689 | 0.3173 | 0.1109 | 4.55 |
 
 #### Task 9: embedding features and diversity re-ranking
 
-Task 9 extends the Task 7 supervised ranker with Word2Vec-based document/title similarity features and a diversity-aware re-ranking step. The diversity penalty was selected using five-fold cross-validation on the training documents; the saved run selected a penalty of 0.1000.
+Task 9 extends the Task 7 supervised ranker with Word2Vec-based document/title similarity features and a diversity-aware re-ranking step. The diversity penalty was selected using five-fold cross-validation on the training documents; the saved run selected a penalty of 0.1.
 
 | Method | P@10 | R@10 | F1@10 | R-precision | PR-AUC |
 |---|---:|---:|---:|---:|---:|
 | YAKE + title Word2Vec | 0.1240 | 0.2491 | 0.1628 | 0.1916 | 0.0741 |
 | Task 7 features | 0.1805 | 0.3658 | 0.2383 | 0.2570 | 0.1251 |
 | + embedding features | 0.1765 | 0.3564 | 0.2327 | 0.2569 | 0.1167 |
-| + embeddings + diversity (penalty 0.1000) | 0.1740 | 0.3515 | 0.2295 | 0.2598 | 0.1162 |
+| + embeddings + diversity (penalty 0.1) | 0.1740 | 0.3515 | 0.2295 | 0.2598 | 0.1162 |
 
 ### External benchmark results: Task 10
 
@@ -159,13 +159,13 @@ Task 10 evaluates the methods on the held-out 20% test portion of Inspec, KDD, a
 
 | Method | P@10 | R@10 | F1@10 | R-precision | PR-AUC | Keywords / doc | P@10 strict | F1@10 strict |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|
-| TF-IDF | 0.1357 | 0.1134 | 0.1167 | 0.1432 | 0.0195 | 10.0 | 0.1328 | 0.1156 |
+| TF-IDF | 0.1357 | 0.1134 | 0.1167 | 0.1432 | 0.0195 | 10.00 | 0.1328 | 0.1156 |
 | RAKE | 0.2168 | 0.1819 | 0.1873 | 0.2192 | 0.0395 | 9.90 | 0.2135 | 0.1855 |
-| YAKE | 0.1999 | 0.1747 | 0.1762 | 0.2075 | 0.0487 | 10.0 | 0.1968 | 0.1749 |
+| YAKE | 0.1999 | 0.1747 | 0.1762 | 0.2075 | 0.0487 | 10.00 | 0.1968 | 0.1749 |
 | TextRank | 0.3020 | 0.2440 | 0.2563 | 0.3120 | 0.0849 | 9.82 | 0.2930 | 0.2521 |
-| Logistic Regression | 0.3230 | 0.2688 | 0.2780 | 0.3369 | 0.1137 | 10.0 | 0.3230 | 0.2780 |
-| Gradient Boosting | 0.3627 | 0.2993 | 0.3107 | 0.3809 | 0.1540 | 10.0 | 0.3628 | 0.3107 |
-| Task 9 variant | 0.3605 | 0.2993 | 0.3097 | 0.3806 | 0.1576 | 10.0 | 0.3605 | 0.3097 |
+| Logistic Regression | 0.3230 | 0.2688 | 0.2780 | 0.3369 | 0.1137 | 10.00 | 0.3230 | 0.2780 |
+| Gradient Boosting | 0.3627 | 0.2993 | 0.3107 | 0.3809 | 0.1540 | 10.00 | 0.3628 | 0.3107 |
+| Task 9 variant | 0.3605 | 0.2993 | 0.3097 | 0.3806 | 0.1576 | 10.00 | 0.3605 | 0.3097 |
 | SEKE | 0.5104 | 0.3301 | 0.3862 | 0.5146 | 0.2077 | 8.30 | 0.4213 | 0.3517 |
 
 [Full Inspec metrics](results/metrics_task10_Inspec.csv)
@@ -178,9 +178,9 @@ Task 10 evaluates the methods on the held-out 20% test portion of Inspec, KDD, a
 | RAKE | 0.1018 | 0.0978 | 0.0833 | 0.0933 | 0.0098 | 5.52 | 0.0351 | 0.0497 |
 | YAKE | 0.0749 | 0.1926 | 0.1048 | 0.0860 | 0.0149 | 9.99 | 0.0742 | 0.1040 |
 | TextRank | 0.0956 | 0.1459 | 0.1047 | 0.1157 | 0.0212 | 6.11 | 0.0536 | 0.0762 |
-| Logistic Regression | 0.0980 | 0.2542 | 0.1376 | 0.1731 | 0.0465 | 10.0 | 0.0980 | 0.1376 |
-| Gradient Boosting | 0.1086 | 0.2869 | 0.1526 | 0.2057 | 0.0854 | 10.0 | 0.1086 | 0.1526 |
-| Task 9 variant | 0.1079 | 0.2869 | 0.1521 | 0.2110 | 0.0831 | 10.0 | 0.1079 | 0.1521 |
+| Logistic Regression | 0.0980 | 0.2542 | 0.1376 | 0.1731 | 0.0465 | 10.00 | 0.0980 | 0.1376 |
+| Gradient Boosting | 0.1086 | 0.2869 | 0.1526 | 0.2057 | 0.0854 | 10.00 | 0.1086 | 0.1526 |
+| Task 9 variant | 0.1079 | 0.2869 | 0.1521 | 0.2110 | 0.0831 | 10.00 | 0.1079 | 0.1521 |
 | SEKE | 0.2289 | 0.0982 | 0.1275 | 0.2323 | 0.0257 | 1.38 | 0.0364 | 0.0517 |
 
 [Full KDD metrics](results/metrics_task10_kdd.csv)
@@ -189,13 +189,13 @@ Task 10 evaluates the methods on the held-out 20% test portion of Inspec, KDD, a
 
 | Method | P@10 | R@10 | F1@10 | R-precision | PR-AUC | Keywords / doc | P@10 strict | F1@10 strict |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|
-| TF-IDF | 0.2170 | 0.1326 | 0.1575 | 0.2167 | 0.0376 | 10.0 | 0.2121 | 0.1564 |
-| RAKE | 0.2360 | 0.1551 | 0.1799 | 0.2327 | 0.0342 | 10.0 | 0.2343 | 0.1795 |
-| YAKE | 0.2397 | 0.1555 | 0.1816 | 0.2365 | 0.0378 | 10.0 | 0.2374 | 0.1811 |
-| TextRank | 0.3364 | 0.2183 | 0.2552 | 0.3418 | 0.0739 | 10.0 | 0.3323 | 0.2539 |
-| Logistic Regression | 0.3667 | 0.2362 | 0.2767 | 0.3663 | 0.1108 | 10.0 | 0.3667 | 0.2767 |
-| Gradient Boosting | 0.3960 | 0.2573 | 0.3005 | 0.4005 | 0.1319 | 10.0 | 0.3960 | 0.3005 |
-| Task 9 variant | 0.3980 | 0.2605 | 0.3022 | 0.4012 | 0.1334 | 10.0 | 0.3980 | 0.3022 |
+| TF-IDF | 0.2170 | 0.1326 | 0.1575 | 0.2167 | 0.0376 | 10.00 | 0.2121 | 0.1564 |
+| RAKE | 0.2360 | 0.1551 | 0.1799 | 0.2327 | 0.0342 | 10.00 | 0.2343 | 0.1795 |
+| YAKE | 0.2397 | 0.1555 | 0.1816 | 0.2365 | 0.0378 | 10.00 | 0.2374 | 0.1811 |
+| TextRank | 0.3364 | 0.2183 | 0.2552 | 0.3418 | 0.0739 | 10.00 | 0.3323 | 0.2539 |
+| Logistic Regression | 0.3667 | 0.2362 | 0.2767 | 0.3663 | 0.1108 | 10.00 | 0.3667 | 0.2767 |
+| Gradient Boosting | 0.3960 | 0.2573 | 0.3005 | 0.4005 | 0.1319 | 10.00 | 0.3960 | 0.3005 |
+| Task 9 variant | 0.3980 | 0.2605 | 0.3022 | 0.4012 | 0.1334 | 10.00 | 0.3980 | 0.3022 |
 | SEKE | 0.5235 | 0.3407 | 0.3971 | 0.5360 | 0.2373 | 9.97 | 0.5212 | 0.3963 |
 
 [Full SemEval2017 metrics](results/metrics_task10_SemEval2017.csv)
@@ -381,7 +381,7 @@ The following dataset summary uses the same document counts, train/test splits, 
 | PubMed | Biomedical | 1,000 | 800 / 200 | — | 5.21 | 67.3% |
 | Inspec | Computer science | 2,000 | 1,600 / 400 | 124 | 13.47 | 61.8% |
 | KDD | Computer science | 755 | 604 / 151 | 74 | 4.07 | 36.1% |
-| SemEval2017 | Physics / CS / materials | 493 | 394 / 99 | 169 | 16.78 | 99.8% |
+| SemEval2017 | physics / CS / materials | 493 | 394 / 99 | 169 | 16.78 | 99.8% |
 
 ### PubMed data
 
