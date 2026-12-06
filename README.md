@@ -97,16 +97,16 @@ The figures below are the experiment plots generated for this project.
 | Task 5 — WordNet title filter | ![Task 5 precision–recall curves](docs/images/pr_curves_task5.png) |
 | Task 6 — Word2Vec title filter | ![Task 6 precision–recall curves](docs/images/pr_curves_task6.png) |
 | Task 7 — supervised models | ![Task 7 precision–recall curves](docs/images/pr_curves_task7.png) |
-| Task 8 — SEKE comparison | ![Task 8 precision–recall curves](docs/images/pr_curves_task8.webp) |
-| Task 9 — embeddings and diversity | ![Task 9 precision–recall curves](docs/images/pr_curves_task9.webp) |
+| Task 8 — SEKE comparison | ![Task 8 precision–recall curves](docs/images/pr_curves_task8.png) |
+| Task 9 — embeddings and diversity | ![Task 9 precision–recall curves](docs/images/pr_curves_task9.png) |
 
 #### External benchmark experiments
 
 | Dataset | Precision–recall curve |
 |---|---|
-| Inspec | ![Inspec precision–recall curves](docs/images/pr_curves_task10_inspec.webp) |
-| KDD | ![KDD precision–recall curves](docs/images/pr_curves_task10_kdd.webp) |
-| SemEval2017 | ![SemEval2017 precision–recall curves](docs/images/pr_curves_task10_semeval2017.webp) |
+| Inspec | ![Inspec precision–recall curves](docs/images/pr_curves_task10_Inspec.png) |
+| KDD | ![KDD precision–recall curves](docs/images/pr_curves_task10_kdd.png) |
+| SemEval2017 | ![SemEval2017 precision–recall curves](docs/images/pr_curves_task10_SemEval2017.png) |
 
 ## Repository structure
 
@@ -130,11 +130,11 @@ The figures below are the experiment plots generated for this project.
         ├── pr_curves_task5.png
         ├── pr_curves_task6.png
         ├── pr_curves_task7.png
-        ├── pr_curves_task8.webp
-        ├── pr_curves_task9.webp
-        ├── pr_curves_task10_inspec.webp
-        ├── pr_curves_task10_kdd.webp
-        └── pr_curves_task10_semeval2017.webp
+        ├── pr_curves_task8.png
+        ├── pr_curves_task9.png
+        ├── pr_curves_task10_Inspec.png
+        ├── pr_curves_task10_kdd.png
+        └── pr_curves_task10_SemEval2017.png
 ```
 
 The benchmark archive and results filenames are intentionally summarized here; see the corresponding directories for the exact files.
