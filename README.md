@@ -63,7 +63,7 @@ Trained and evaluated SEKE, a DeBERTa-based keyword extraction model with a Mixt
 
 **Example PubMed evaluation:** F1@10 = 0.3553 across 153 evaluated documents.
 
-![SEKE PubMed training and evaluation output](docs/images/seke/seke-pubmed-training.png)
+![SEKE PubMed training and evaluation output](docs/images/seke/seke-pubmed-training.png.png)
 
 See [SEKE training instructions](docs/SEKE_TRAINING.md) for the experimental workflow.
 
