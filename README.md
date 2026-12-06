@@ -29,6 +29,9 @@ The experiments progress from established unsupervised methods to title-informed
 
 - [Overview](#overview)
 - [Key capabilities](#key-capabilities)
+- [Getting started](#getting-started)
+- [How to run the project (all 10 tasks)](#how-to-run-the-project-all-10-tasks)
+- [SEKE training guide (Tasks 8 and 10)](docs/seke_trainingmd)
 - [Methodology and experiments](#methodology-and-experiments)
   - [Extraction methods](#extraction-methods)
   - [Deep Learning: SEKE](#deep-learning-seke)
@@ -37,8 +40,6 @@ The experiments progress from established unsupervised methods to title-informed
   - [External benchmark results: Task 10](#external-benchmark-results-task-10)
   - [Precision–recall visualizations](#precisionrecall-visualizations)
 - [Repository structure](#repository-structure)
-- [Getting started](#getting-started)
-- [Reproducing all 10 tasks](#reproducing-all-10-tasks)
 - [Dataset and evaluation](#dataset-and-evaluation)
 - [External dependency: SEKE](#external-dependency-seke)
 - [Reproducibility notes and limitations](#reproducibility-notes-and-limitations)
@@ -259,6 +260,8 @@ The benchmark archive and results filenames are intentionally summarized here; s
 
 ## Getting started
 
+**Need to run the assignment?** Start with [How to run the project (all 10 tasks)](#how-to-run-the-project-all-10-tasks). For the separate SEKE setup required by Tasks 8 and 10, open the [SEKE training guide](docs/SEKE_TRAINING.md).
+
 ### Requirements
 
 - Python 3.10 or 3.11
@@ -308,7 +311,7 @@ jupyter notebook
 
 Open `Project1_Keywords_Selection_and_Analysis.ipynb` and execute the relevant cells sequentially.
 
-## Reproducing all 10 tasks
+## How to run the project (all 10 tasks)
 
 The main experiments are implemented as cells in the project notebook. Run the notebook in order because later tasks reuse functions, variables, and generated columns from earlier tasks. The numbered guide below explains what each task does and where separate setup is required.
 
@@ -330,16 +333,16 @@ The main experiments are implemented as cells in the project notebook. Run the n
 | **5. WordNet semantic matching** | Uses WordNet-based semantic similarity between candidates and title tokens. | Run the optional WordNet resource setup only if needed, then run the Task 5 cell after Task 4. |
 | **6. Word2Vec title matching** | Ranks candidates using Word2Vec cosine similarity to title tokens. | Ensure models/pubmed2018_w2v_200D.bin is available, then run the Task 6 cell after Tasks 4 and 5. |
 | **7. Supervised keyword ranking** | Trains Logistic Regression and Gradient Boosting using candidate-level features and author keywords as labels; reserves 20% of documents for testing. | Run the Task 7 cell after Task 4 and the preceding feature/extractor cells. The split uses test_size=0.2 and random_state=42. |
-| **8. SEKE on PubMed** | Prepares the Task 7-compatible split, trains the external SEKE DeBERTa/Mixture-of-Experts model, and evaluates its predictions. | Run Task 8 step 1 in the main notebook; train SEKE in its separate Conda environment using the SEKE guide; then run Task 8 step 3 in the notebook. |
+| **8. SEKE on PubMed** | Prepares the Task 7-compatible split, trains the external SEKE DeBERTa/Mixture-of-Experts model, and evaluates its predictions. | Run Task 8, step 1 in the main notebook; follow the dedicated [SEKE training guide](docs/SEKE_TRAINING.md) to preprocess and train the model in its separate Conda environment; then return to the notebook and run Task 8, step 3. |
 | **9. Extended supervised ranking** | Adds Word2Vec embedding features to the Task 7 ranker and evaluates diversity-aware re-ranking. | Run the Task 9 cell after Tasks 4, 6, and 7. It selects the diversity penalty using five-fold cross-validation on training documents. |
-| **10. External benchmark evaluation** | Evaluates the extractors, supervised rankers, Task 9 variant, and separately trained SEKE models on Inspec, KDD, and SemEval2017. | Follow the three Task 10 steps below and the detailed commands in docs/SEKE_TRAINING.md. |
+| **10. External benchmark evaluation** | Evaluates the extractors, supervised rankers, Task 9 variant, and separately trained SEKE models on Inspec, KDD, and SemEval2017. | Follow the three Task 10 steps below. For SEKE preprocessing, training, the helper script, and expected output files, follow the [Task 10 instructions in the SEKE training guide](docs/SEKE_TRAINING.md#task-10-inspec-kdd-and-semeval2017). |
 
 ### Task 10: benchmark execution order
 
 1. Put the original Inspec.zip, kdd.zip, and SemEval2017.zip archives in benchmarks/. Do not manually extract them.
 2. Run **Task 10, step 1** in the notebook. It creates processed tables in data/benchmarks/ and the train/test JSONL files for SEKE.
 3. Run **Task 10, step 2** to generate TF-IDF, RAKE, YAKE, and TextRank predictions for each benchmark.
-4. Activate the separate seke Conda environment and run docs/run_seke_task10.bat from the SEKE repository location. See docs/SEKE_TRAINING.md for the exact command and path setup.
+4. Activate the separate `seke` Conda environment and follow [the SEKE Task 10 training instructions](docs/SEKE_TRAINING.md#task-10-inspec-kdd-and-semeval2017) to run `docs/run_seke_task10.bat` from the SEKE repository location.
 5. Return to the main notebook and run **Task 10, step 3**. It evaluates all available methods and writes one metrics CSV and one precision–recall plot per dataset, plus a combined summary CSV.
 
 ### Important reproduction notes
@@ -348,7 +351,7 @@ The main experiments are implemented as cells in the project notebook. Run the n
 - Task 8 and Task 10 SEKE training are performed in the separate upstream SEKE checkout, not in the main notebook environment.
 - Task 10 requires the original benchmark ZIP files in benchmarks/; it does not download them automatically.
 - If the SEKE result files are missing, the corresponding SEKE row is skipped by the evaluation cell.
-- See docs/SEKE_TRAINING.md for the separate Conda environment, preprocessing commands, training commands, expected output filenames, and Task 10 helper script.
+- See the [SEKE training guide](docs/SEKE_TRAINING.md) for the separate Conda environment, preprocessing commands, training commands, expected output filenames, and Task 10 helper script.
 
 ## Dataset and evaluation
 
