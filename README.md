@@ -82,72 +82,74 @@ The notebook is organized as a sequence of experiments. Later stages reuse funct
 
 Trained and evaluated SEKE, a DeBERTa-based keyword extraction model with a Mixture-of-Experts architecture, using PyTorch and CUDA on an NVIDIA GeForce RTX 4060.
 
-**Example PubMed evaluation:** F1@10 = 0.3553 across 153 evaluated documents.
-
 ![SEKE PubMed training and evaluation output](docs/images/seke/seke-pubmed-training.png.png)
 
 See [SEKE training instructions](docs/SEKE_TRAINING.md) for the experimental workflow.
 
 ## Experimental results
 
-The following values are transcribed from the precision–recall plots included with this project. They are the AUC values reported in the experiment legends; they are not recomputed in this README.
+The tables below reproduce the numeric fields in the saved CSV files. Values are shown as stored in those files; no rounding or recalculation is applied in this README.
 
 ### PubMed results: Tasks 3–9
 
-The tables below report the saved metrics from the corresponding CSV files in the results directory. Precision, recall, and F1 are reported at the top 10 predictions; PR-AUC is calculated from the precision–recall curve. Values are transcribed from the saved experiment outputs.
-
 #### Tasks 3–6: baseline and title-aware filtering
 
-| Task / approach | TF-IDF | RAKE | YAKE | TextRank |
-|---|---:|---:|---:|---:|
-| Task 3 — baseline | 0.0352 | 0.0016 | 0.0177 | 0.0120 |
-| Task 4 — fuzzy title matching | 0.0407 | 0.0206 | 0.0622 | 0.0534 |
-| Task 5 — WordNet semantic matching | 0.0406 | 0.0194 | 0.0632 | 0.0512 |
-| Task 6 — Word2Vec title similarity | 0.0429 | 0.0209 | 0.0655 | 0.0535 |
-
-*Values in this table are PR-AUC.*
+| Task | Method | P@10 | R@10 | F1@10 | R-precision | PR-AUC |
+|---|---|---:|---:|---:|---:|---:|
+| 3 | TF-IDF | 0.1049 | 0.204 | 0.1366 | 0.1435 | 0.0352 |
+| 3 | RAKE | 0.0282 | 0.0574 | 0.0372 | 0.0308 | 0.0016 |
+| 3 | YAKE | 0.0841 | 0.1675 | 0.1103 | 0.0993 | 0.0177 |
+| 3 | TextRank | 0.0759 | 0.1493 | 0.099 | 0.083 | 0.012 |
+| 4 | TF-IDF | 0.107 | 0.206 | 0.1389 | 0.1539 | 0.0407 |
+| 4 | RAKE | 0.0547 | 0.1102 | 0.072 | 0.0955 | 0.0206 |
+| 4 | YAKE | 0.1138 | 0.2265 | 0.1493 | 0.175 | 0.0622 |
+| 4 | TextRank | 0.1011 | 0.2011 | 0.1326 | 0.1718 | 0.0534 |
+| 5 | TF-IDF | 0.1049 | 0.2015 | 0.1359 | 0.1529 | 0.0406 |
+| 5 | RAKE | 0.0539 | 0.1082 | 0.0709 | 0.0947 | 0.0194 |
+| 5 | YAKE | 0.1127 | 0.2244 | 0.1479 | 0.1762 | 0.0632 |
+| 5 | TextRank | 0.1001 | 0.1993 | 0.1312 | 0.1695 | 0.0512 |
+| 6 | TF-IDF | 0.1117 | 0.2144 | 0.1447 | 0.1558 | 0.0429 |
+| 6 | RAKE | 0.056 | 0.1125 | 0.0737 | 0.0979 | 0.0209 |
+| 6 | YAKE | 0.1166 | 0.2318 | 0.1529 | 0.1785 | 0.0655 |
+| 6 | TextRank | 0.1049 | 0.2084 | 0.1375 | 0.1734 | 0.0535 |
 
 #### Task 7: supervised ranking
 
-| Method | Precision@10 | Recall@10 | F1@10 | PR-AUC |
-|---|---:|---:|---:|---:|
-| TF-IDF | 0.1090 | 0.2177 | 0.1429 | 0.0363 |
-| RAKE | 0.0312 | 0.0627 | 0.0409 | 0.0020 |
-| YAKE | 0.0870 | 0.1746 | 0.1142 | 0.0202 |
-| TextRank | 0.0844 | 0.1696 | 0.1107 | 0.0175 |
-| YAKE + title Word2Vec | 0.1240 | 0.2491 | 0.1628 | 0.0741 |
-| Logistic Regression | 0.1615 | 0.3304 | 0.2140 | 0.0890 |
-| Gradient Boosting | **0.1805** | **0.3658** | **0.2383** | **0.1251** |
+| Method | P@10 | R@10 | F1@10 | R-precision | PR-AUC |
+|---|---:|---:|---:|---:|---:|
+| TF-IDF | 0.109 | 0.2177 | 0.1429 | 0.1445 | 0.0363 |
+| RAKE | 0.0312 | 0.0627 | 0.0409 | 0.0331 | 0.002 |
+| YAKE | 0.087 | 0.1746 | 0.1142 | 0.1071 | 0.0202 |
+| TextRank | 0.0844 | 0.1696 | 0.1107 | 0.0968 | 0.0175 |
+| YAKE + title Word2Vec | 0.124 | 0.2491 | 0.1628 | 0.1916 | 0.0741 |
+| Logistic Regression | 0.1615 | 0.3304 | 0.214 | 0.2272 | 0.089 |
+| Gradient Boosting | 0.1805 | 0.3658 | 0.2383 | 0.257 | 0.1251 |
 
 #### Task 8: SEKE evaluation
 
 Task 8 uses the same PubMed 80/20 split and test documents as Task 7. The baseline rows are therefore repeated for comparison; the SEKE row is the additional model evaluation.
 
-| Method | Precision@10 | Recall@10 | F1@10 | PR-AUC | Avg. keywords / document |
-|---|---:|---:|---:|---:|---:|
-| TF-IDF | 0.1090 | 0.2177 | 0.1429 | 0.0363 | 10.00 |
-| RAKE | 0.0312 | 0.0627 | 0.0409 | 0.0020 | 10.00 |
-| YAKE | 0.0870 | 0.1746 | 0.1142 | 0.0202 | 10.00 |
-| TextRank | 0.0844 | 0.1696 | 0.1107 | 0.0175 | 10.00 |
-| YAKE + title Word2Vec | 0.1240 | 0.2491 | 0.1628 | 0.0741 | 10.00 |
-| Logistic Regression | 0.1615 | 0.3304 | 0.2140 | 0.0890 | 10.00 |
-| Gradient Boosting | 0.1805 | 0.3658 | 0.2383 | **0.1251** | 10.00 |
-| SEKE (default configuration) | **0.2976** | 0.2716 | **0.2689** | 0.1109 | 4.55 |
-
-SEKE achieved the highest Precision@10 and F1@10 in this saved PubMed evaluation. Gradient Boosting retained the highest PR-AUC. SEKE generated an average of 4.55 keywords per document, so its output length differs from the fixed top-10 lists produced by the other methods.
+| Method | P@10 | R@10 | F1@10 | R-precision | PR-AUC | Keywords / doc |
+|---|---:|---:|---:|---:|---:|---:|
+| TF-IDF | 0.109 | 0.2177 | 0.1429 | 0.1445 | 0.0363 | 10.0 |
+| RAKE | 0.0312 | 0.0627 | 0.0409 | 0.0331 | 0.002 | 10.0 |
+| YAKE | 0.087 | 0.1746 | 0.1142 | 0.1071 | 0.0202 | 10.0 |
+| TextRank | 0.0844 | 0.1696 | 0.1107 | 0.0968 | 0.0175 | 10.0 |
+| YAKE + title Word2Vec | 0.124 | 0.2491 | 0.1628 | 0.1916 | 0.0741 | 10.0 |
+| Logistic Regression | 0.1615 | 0.3304 | 0.214 | 0.2272 | 0.089 | 10.0 |
+| Gradient Boosting | 0.1805 | 0.3658 | 0.2383 | 0.257 | 0.1251 | 10.0 |
+| SEKE (default config) | 0.2976 | 0.2716 | 0.2689 | 0.3173 | 0.1109 | 4.55 |
 
 #### Task 9: embedding features and diversity re-ranking
 
-Task 9 extends the Task 7 supervised ranker with Word2Vec-based document/title similarity features and then tests a diversity-aware re-ranking step. The diversity penalty was selected using five-fold cross-validation on the training documents; the saved run selected a penalty of 0.1.
+Task 9 extends the Task 7 supervised ranker with Word2Vec-based document/title similarity features and a diversity-aware re-ranking step. The diversity penalty was selected using five-fold cross-validation on the training documents; the saved run selected a penalty of 0.1.
 
-| Method | Precision@10 | Recall@10 | F1@10 | R-precision | PR-AUC |
+| Method | P@10 | R@10 | F1@10 | R-precision | PR-AUC |
 |---|---:|---:|---:|---:|---:|
-| YAKE + title Word2Vec | 0.1240 | 0.2491 | 0.1628 | 0.1916 | 0.0741 |
-| Task 7 features | **0.1805** | **0.3658** | **0.2383** | 0.2570 | **0.1251** |
+| YAKE + title Word2Vec | 0.124 | 0.2491 | 0.1628 | 0.1916 | 0.0741 |
+| Task 7 features | 0.1805 | 0.3658 | 0.2383 | 0.257 | 0.1251 |
 | + embedding features | 0.1765 | 0.3564 | 0.2327 | 0.2569 | 0.1167 |
-| + embeddings + diversity (penalty 0.1) | 0.1740 | 0.3515 | 0.2295 | **0.2598** | 0.1162 |
-
-On this test split, adding embedding features and diversity re-ranking did not improve F1@10 or PR-AUC over the Task 7 feature set. The diversity variant had a slightly higher R-precision, but this did not translate into a higher overall F1@10 or PR-AUC. This is a useful negative result and is reported as observed.
+| + embeddings + diversity (penalty 0.1) | 0.174 | 0.3515 | 0.2295 | 0.2598 | 0.1162 |
 
 ### External benchmark results: Task 10
 
@@ -155,50 +157,48 @@ Task 10 evaluates the methods on the held-out 20% test portion of Inspec, KDD, a
 
 #### Inspec
 
-| Method | Precision@10 | Recall@10 | F1@10 | PR-AUC |
-|---|---:|---:|---:|---:|
-| TF-IDF | 0.1357 | 0.1134 | 0.1167 | 0.0195 |
-| RAKE | 0.2168 | 0.1819 | 0.1873 | 0.0395 |
-| YAKE | 0.1999 | 0.1747 | 0.1762 | 0.0487 |
-| TextRank | 0.3020 | 0.2440 | 0.2563 | 0.0849 |
-| Logistic Regression | 0.3230 | 0.2688 | 0.2780 | 0.1137 |
-| Gradient Boosting | 0.3627 | 0.2993 | 0.3107 | 0.1540 |
-| Task 9 variant | 0.3605 | 0.2993 | 0.3097 | 0.1576 |
-| SEKE | **0.5104** | **0.3301** | **0.3862** | **0.2077** |
+| Method | P@10 | R@10 | F1@10 | R-precision | PR-AUC | Keywords / doc | P@10 strict | F1@10 strict |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| TF-IDF | 0.1357 | 0.1134 | 0.1167 | 0.1432 | 0.0195 | 10.0 | 0.1328 | 0.1156 |
+| RAKE | 0.2168 | 0.1819 | 0.1873 | 0.2192 | 0.0395 | 9.9 | 0.2135 | 0.1855 |
+| YAKE | 0.1999 | 0.1747 | 0.1762 | 0.2075 | 0.0487 | 10.0 | 0.1968 | 0.1749 |
+| TextRank | 0.302 | 0.244 | 0.2563 | 0.312 | 0.0849 | 9.82 | 0.293 | 0.2521 |
+| Logistic Regression | 0.323 | 0.2688 | 0.278 | 0.3369 | 0.1137 | 10.0 | 0.323 | 0.278 |
+| Gradient Boosting | 0.3627 | 0.2993 | 0.3107 | 0.3809 | 0.154 | 10.0 | 0.3628 | 0.3107 |
+| Task 9 variant | 0.3605 | 0.2993 | 0.3097 | 0.3806 | 0.1576 | 10.0 | 0.3605 | 0.3097 |
+| SEKE | 0.5104 | 0.3301 | 0.3862 | 0.5146 | 0.2077 | 8.3 | 0.4213 | 0.3517 |
 
 [Full Inspec metrics](results/metrics_task10_Inspec.csv)
 
 #### KDD
 
-| Method | Precision@10 | Recall@10 | F1@10 | PR-AUC |
-|---|---:|---:|---:|---:|
-| TF-IDF | 0.0803 | 0.2078 | 0.1127 | 0.0194 |
-| RAKE | 0.1018 | 0.0978 | 0.0833 | 0.0098 |
-| YAKE | 0.0749 | 0.1926 | 0.1048 | 0.0149 |
-| TextRank | 0.0956 | 0.1459 | 0.1047 | 0.0212 |
-| Logistic Regression | 0.0980 | 0.2542 | 0.1376 | 0.0465 |
-| Gradient Boosting | **0.1086** | **0.2869** | **0.1526** | **0.0854** |
-| Task 9 variant | 0.1079 | 0.2869 | 0.1521 | 0.0831 |
-| SEKE | 0.2289 | 0.0982 | 0.1275 | 0.0257 |
+| Method | P@10 | R@10 | F1@10 | R-precision | PR-AUC | Keywords / doc | P@10 strict | F1@10 strict |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| TF-IDF | 0.0803 | 0.2078 | 0.1127 | 0.1019 | 0.0194 | 9.97 | 0.0795 | 0.1118 |
+| RAKE | 0.1018 | 0.0978 | 0.0833 | 0.0933 | 0.0098 | 5.52 | 0.0351 | 0.0497 |
+| YAKE | 0.0749 | 0.1926 | 0.1048 | 0.086 | 0.0149 | 9.99 | 0.0742 | 0.104 |
+| TextRank | 0.0956 | 0.1459 | 0.1047 | 0.1157 | 0.0212 | 6.11 | 0.0536 | 0.0762 |
+| Logistic Regression | 0.098 | 0.2542 | 0.1376 | 0.1731 | 0.0465 | 10.0 | 0.098 | 0.1376 |
+| Gradient Boosting | 0.1086 | 0.2869 | 0.1526 | 0.2057 | 0.0854 | 10.0 | 0.1086 | 0.1526 |
+| Task 9 variant | 0.1079 | 0.2869 | 0.1521 | 0.211 | 0.0831 | 10.0 | 0.1079 | 0.1521 |
+| SEKE | 0.2289 | 0.0982 | 0.1275 | 0.2323 | 0.0257 | 1.38 | 0.0364 | 0.0517 |
 
 [Full KDD metrics](results/metrics_task10_kdd.csv)
 
 #### SemEval2017
 
-| Method | Precision@10 | Recall@10 | F1@10 | PR-AUC |
-|---|---:|---:|---:|---:|
-| TF-IDF | 0.2170 | 0.1326 | 0.1575 | 0.0376 |
-| RAKE | 0.2360 | 0.1551 | 0.1799 | 0.0342 |
-| YAKE | 0.2397 | 0.1555 | 0.1816 | 0.0378 |
-| TextRank | 0.3364 | 0.2183 | 0.2552 | 0.0739 |
-| Logistic Regression | 0.3667 | 0.2362 | 0.2767 | 0.1108 |
-| Gradient Boosting | 0.3960 | 0.2573 | 0.3005 | 0.1319 |
-| Task 9 variant | 0.3980 | 0.2605 | 0.3022 | 0.1334 |
-| SEKE | **0.5235** | **0.3407** | **0.3971** | **0.2373** |
+| Method | P@10 | R@10 | F1@10 | R-precision | PR-AUC | Keywords / doc | P@10 strict | F1@10 strict |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| TF-IDF | 0.217 | 0.1326 | 0.1575 | 0.2167 | 0.0376 | 10.0 | 0.2121 | 0.1564 |
+| RAKE | 0.236 | 0.1551 | 0.1799 | 0.2327 | 0.0342 | 10.0 | 0.2343 | 0.1795 |
+| YAKE | 0.2397 | 0.1555 | 0.1816 | 0.2365 | 0.0378 | 10.0 | 0.2374 | 0.1811 |
+| TextRank | 0.3364 | 0.2183 | 0.2552 | 0.3418 | 0.0739 | 10.0 | 0.3323 | 0.2539 |
+| Logistic Regression | 0.3667 | 0.2362 | 0.2767 | 0.3663 | 0.1108 | 10.0 | 0.3667 | 0.2767 |
+| Gradient Boosting | 0.396 | 0.2573 | 0.3005 | 0.4005 | 0.1319 | 10.0 | 0.396 | 0.3005 |
+| Task 9 variant | 0.398 | 0.2605 | 0.3022 | 0.4012 | 0.1334 | 10.0 | 0.398 | 0.3022 |
+| SEKE | 0.5235 | 0.3407 | 0.3971 | 0.536 | 0.2373 | 9.97 | 0.5212 | 0.3963 |
 
 [Full SemEval2017 metrics](results/metrics_task10_SemEval2017.csv)
-
-The strongest method varies by dataset. SEKE leads on Inspec and SemEval2017, while Gradient Boosting has the highest F1@10 and PR-AUC on KDD. The Task 9 variant is marginally ahead of Gradient Boosting on SemEval2017, but not on the other two benchmarks. These results should be interpreted per dataset rather than as a universal model ranking.
 
 
 ### Precision–recall visualizations
@@ -243,7 +243,7 @@ The figures below are the experiment plots generated for this project.
     ├── run_seke_task10.bat
     └── images/
         ├── seke/
-        │   └── seke-pubmed-training.png
+        │   └── seke-pubmed-training.png.png
         ├── pr-curves-task-3.png
         ├── pr-curves-task-4.png
         ├── pr-curves-task-5.png
@@ -264,12 +264,12 @@ The benchmark archive and results filenames are intentionally summarized here; s
 
 ### Requirements
 
-- Python 3.10 or 3.11
+- Python 3.10 for the main notebook environment
 - pip
 - Jupyter Notebook
 - The packages listed in `requirements.txt`
 
-Some experiments require additional resources or a separate environment, particularly the SEKE workflow and Word2Vec model.
+SEKE training uses a separate Conda environment. In the setup used for this project, the main notebook environment is Python 3.10 and the SEKE training environment is Python 3.14. The two environments are separate; check the active interpreter with `python --version` after activating each environment. Word2Vec experiments also require the model resource described in the notebook.
 
 ### 1. Clone the repository
 
@@ -379,7 +379,7 @@ The original benchmark archives are stored in `benchmarks/`. Consult [benchmarks
 
 - **Precision** measures the proportion of extracted keywords that match the reference keywords.
 - **Recall** measures the proportion of reference keywords recovered by the extraction method.
-- **F1-score** is the harmonic mean of precision and recall.
+- **F1-score** is reported using the evaluation implementation in the notebook.
 - **Precision–recall AUC** summarizes the precision–recall curve across the evaluated operating points.
 
 The notebook defines the evaluation procedure, including how the variable number of author keywords is handled when comparing against a fixed-size list of extracted candidates. Refer to the implementation for the exact matching and aggregation details.
