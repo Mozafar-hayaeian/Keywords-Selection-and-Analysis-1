@@ -2,7 +2,7 @@
 
 SEKE is an external dependency with its own code and Conda environment. Keep it as a separate clone of the [upstream SEKE keyword-extraction repository](https://github.com/matejMartinc/SEKE_keyword_extraction); this project provides the input preparation, evaluation, and a helper script for Task 10.
 
-Use the main notebook environment (for example, `mozafar`) for dataset preparation and evaluation. Use the separate `seke` Conda environment only for SEKE preprocessing and model training.
+Use Python 3.10 in the main notebook environment (for example, `mozafar`) for dataset preparation and evaluation. Use the separate `seke` Conda environment with Python 3.14 for SEKE preprocessing and model training, as used in this project setup. Check the active interpreter with `python --version` after activating each environment.
 
 ## Task 8: PubMed dataset
 
@@ -44,10 +44,10 @@ Task 10 trains a separate SEKE model for each benchmark dataset. Run these steps
    cd /d "C:\path\to\SEKE_keyword_extraction"
    ```
 
-   The helper script is located at [`docs/run_seke_task10.bat`](run_seke_task10.bat) in this project. Run it by its full path; you do not need to copy it into the SEKE folder:
+   The helper script remains in this project's `docs/` folder at [`docs/run_seke_task10.bat`](run_seke_task10.bat). Keep it there; run it by its full path from the SEKE repository prompt. You do not need to move or copy it into the SEKE folder:
 
    ```bat
-   call "C:\path\to\Keywords-Selection-and-Analysis\run_seke_task10.bat"
+   call "C:\path\to\Keywords-Selection-and-Analysis-1\docs\run_seke_task10.bat"
    ```
 
    Replace the example paths with the actual folders on your computer. The script preprocesses and trains the three datasets sequentially and writes:
