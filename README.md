@@ -31,7 +31,7 @@ The experiments progress from established unsupervised methods to title-informed
 - [Key capabilities](#key-capabilities)
 - [Getting started](#getting-started)
 - [How to run the project (all 10 tasks)](#how-to-run-the-project-all-10-tasks)
-- [SEKE training guide (Tasks 8 and 10)](docs/seke_trainingmd)
+- [SEKE training guide (Tasks 8 and 10)](docs/SEKE_TRAINING.md)
 - [Methodology and experiments](#methodology-and-experiments)
   - [Extraction methods](#extraction-methods)
   - [Deep Learning: SEKE](#deep-learning-seke)
