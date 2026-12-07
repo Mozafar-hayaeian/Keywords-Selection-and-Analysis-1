@@ -1,4 +1,4 @@
-# Keyword Selection and Analysis - NLP
+# Keyword Selection and Analysis - Natural Language Processing
 
 A comparative framework for extracting and evaluating representative keywords from biomedical research abstracts. It brings together statistical NLP baselines, title-aware candidate filtering, semantic representations, supervised ranking, and transformer-based keyword extraction, with evaluation against author-assigned keywords and external benchmarks.
 
